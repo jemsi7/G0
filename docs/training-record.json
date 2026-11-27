@@ -1,0 +1,713 @@
+{
+  "model": {
+    "verified_sha256": "a42ec8064eacfe2fc034dbe230e5726a67cb2d0b0a121f486b1f2ccc286ab930",
+    "tokenizer_sha256": "279ec2c15c761090aedc3d01fcd64a10308e813ff606f46a31d6a3311459d906",
+    "safetensors_bytes": 133070704,
+    "unique_parameters": 66532480,
+    "stored_dtype": "F16",
+    "model_config": {
+      "vocab": 24576,
+      "width": 640,
+      "layers": 10,
+      "heads": 10,
+      "hidden": 1792,
+      "context": 1024,
+      "seed": 251127,
+      "kv_heads": null,
+      "ffn_widths": [
+        2688,
+        2624,
+        2496,
+        2240,
+        1920,
+        1664,
+        1344,
+        1088,
+        960,
+        896
+      ]
+    },
+    "head_dimension": 64,
+    "KV_heads": 10,
+    "model_native_max_positions": 1024,
+    "text_chunk_train_length": 512,
+    "rope_theta": 10000,
+    "norm": "pre-RMSNorm, eps 1e-5",
+    "mlp": "bias-free SwiGLU",
+    "embedding_tied": true,
+    "param_breakdown": {
+      "embedding_and_shared_output": 15728640,
+      "attention": 16384000,
+      "ffn": 34406400,
+      "rmsnorm": 13440
+    },
+    "model_name": "G0"
+  },
+  "architecture_screen": {
+    "selected": "taper",
+    "arms": [
+      {
+        "name": "baseline",
+        "config": {
+          "vocab": 24576,
+          "width": 640,
+          "layers": 10,
+          "heads": 10,
+          "hidden": 1792,
+          "context": 1024,
+          "seed": 251127,
+          "kv_heads": null,
+          "ffn_widths": []
+        },
+        "parameters": 66532480,
+        "tokens": 1048576,
+        "seconds_train": 50.659516964999625,
+        "steady_tokens_per_second": 20697.216755603233,
+        "peak_bytes": 3500916224,
+        "validation": [
+          {
+            "step": 0,
+            "seconds": 0,
+            "ko": 10.241939226786295,
+            "en": 10.23903512954712,
+            "mean": 10.240487178166706
+          },
+          {
+            "step": 32,
+            "seconds": 12.341749008999614,
+            "ko": 8.38274892171224,
+            "en": 7.775440454483032,
+            "mean": 8.079094688097637
+          },
+          {
+            "step": 64,
+            "seconds": 25.627011461999814,
+            "ko": 8.067496061325073,
+            "en": 7.6347683270772295,
+            "mean": 7.851132194201151
+          },
+          {
+            "step": 96,
+            "seconds": 38.66834389400003,
+            "ko": 7.789059321085612,
+            "en": 7.373350699742635,
+            "mean": 7.5812050104141235
+          },
+          {
+            "step": 128,
+            "seconds": 50.659516964999625,
+            "ko": 7.485058069229126,
+            "en": 7.157770713170369,
+            "mean": 7.321414391199747
+          }
+        ],
+        "final_scaler": 4096.0,
+        "same_time_loss": 7.425375639937885
+      },
+      {
+        "name": "taper",
+        "config": {
+          "vocab": 24576,
+          "width": 640,
+          "layers": 10,
+          "heads": 10,
+          "hidden": 1792,
+          "context": 1024,
+          "seed": 251127,
+          "kv_heads": null,
+          "ffn_widths": [
+            2688,
+            2624,
+            2496,
+            2240,
+            1920,
+            1664,
+            1344,
+            1088,
+            960,
+            896
+          ]
+        },
+        "parameters": 66532480,
+        "tokens": 1048576,
+        "seconds_train": 47.102526596000075,
+        "steady_tokens_per_second": 22245.731180925177,
+        "peak_bytes": 3485613568,
+        "validation": [
+          {
+            "step": 0,
+            "seconds": 0,
+            "ko": 10.235608100891113,
+            "en": 10.252281506856283,
+            "mean": 10.243944803873699
+          },
+          {
+            "step": 32,
+            "seconds": 11.448270864000051,
+            "ko": 8.363817691802979,
+            "en": 8.610784212748209,
+            "mean": 8.487300952275593
+          },
+          {
+            "step": 64,
+            "seconds": 22.873055949999866,
+            "ko": 7.991899172465007,
+            "en": 7.551911115646362,
+            "mean": 7.771905144055685
+          },
+          {
+            "step": 96,
+            "seconds": 34.74533621899957,
+            "ko": 7.682379404703776,
+            "en": 7.282200574874878,
+            "mean": 7.482289989789328
+          },
+          {
+            "step": 128,
+            "seconds": 47.102526596000075,
+            "ko": 7.385326782862346,
+            "en": 7.106911261876424,
+            "mean": 7.246119022369385
+          }
+        ],
+        "final_scaler": 4096.0,
+        "same_time_loss": 7.269847674839093
+      },
+      {
+        "name": "taper_gqa",
+        "config": {
+          "vocab": 24576,
+          "width": 640,
+          "layers": 10,
+          "heads": 10,
+          "hidden": 1792,
+          "context": 1024,
+          "seed": 251127,
+          "kv_heads": 5,
+          "ffn_widths": [
+            2688,
+            2624,
+            2496,
+            2240,
+            1920,
+            1664,
+            1344,
+            1088,
+            960,
+            896
+          ]
+        },
+        "parameters": 62436480,
+        "tokens": 1048576,
+        "seconds_train": 45.86097062000033,
+        "steady_tokens_per_second": 22916.902322525417,
+        "peak_bytes": 3345956352,
+        "validation": [
+          {
+            "step": 0,
+            "seconds": 0,
+            "ko": 10.252604007720947,
+            "en": 10.233611424763998,
+            "mean": 10.243107716242474
+          },
+          {
+            "step": 32,
+            "seconds": 11.749095372000056,
+            "ko": 8.300259908040365,
+            "en": 7.810685237248738,
+            "mean": 8.055472572644552
+          },
+          {
+            "step": 64,
+            "seconds": 23.282193997000263,
+            "ko": 8.003441254297892,
+            "en": 7.640312035878499,
+            "mean": 7.821876645088196
+          },
+          {
+            "step": 96,
+            "seconds": 34.65082285100016,
+            "ko": 7.723390976587932,
+            "en": 7.343089421590169,
+            "mean": 7.53324019908905
+          },
+          {
+            "step": 128,
+            "seconds": 45.86097062000033,
+            "ko": 7.463616847991943,
+            "en": 7.134289741516113,
+            "mean": 7.298953294754028
+          }
+        ],
+        "final_scaler": 4096.0,
+        "same_time_loss": 7.298953294754028
+      }
+    ],
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "native_bf16": false,
+    "dtype": "fp16",
+    "torch": "2.14.1+cu130",
+    "validation_tokens_per_language": 12288,
+    "step_tokens": 8192,
+    "note": "Short-run matched-token screening; downstream quality measured separately."
+  },
+  "pretraining": {
+    "train_updates": 76568,
+    "actual_target_token_draws": 1881735168,
+    "actual_logged_stage_seconds": 81295.853924065,
+    "target_tokens_per_update": 24576,
+    "prepared_tokens_total": 3869021013,
+    "prepared_tokens_by_language": {
+      "ko": 2275706544,
+      "en": 1593314469
+    },
+    "selection_probability_by_language": {
+      "ko": 0.66,
+      "en": 0.34
+    },
+    "measured_consumed_by_language": null,
+    "measured_consumed_by_repository": null,
+    "sample_transition": {
+      "version": 1,
+      "start_step": 13268,
+      "block_tokens": 512,
+      "shards": 127,
+      "distinct_target_positions": 1513832960,
+      "sampled_target_positions": 1555660800
+    },
+    "initial_seed_mixed_validation_nll": 10.255887667338053,
+    "final_seed_mixed_validation_nll": 4.211971282958984,
+    "fixed_bilingual_snapshots": [
+      {
+        "stage": "pretraining",
+        "step": 1511,
+        "tokens": 37134336,
+        "state_sha256": "fda060b331d2378823a1455281abd8ecf6435a275428d1f4b74457cafd1d3475",
+        "device": "cpu",
+        "dtype": "float32",
+        "tokens_per_language": 12288,
+        "scores": {
+          "ko": 4.7859141031901045,
+          "en": 4.826875289281209,
+          "mean": 4.806394696235657
+        },
+        "at": 1795598960.934206
+      },
+      {
+        "stage": "pretraining",
+        "step": 8256,
+        "tokens": 202899456,
+        "state_sha256": "37c0868cc22c412e1833f3ad94f59feaef48bc1cb2ec0bb2bed2e3b4e0f54334",
+        "device": "cpu",
+        "dtype": "float32",
+        "tokens_per_language": 12288,
+        "scores": {
+          "ko": 4.267808437347412,
+          "en": 4.535930871963501,
+          "mean": 4.4018696546554565
+        },
+        "at": 1795606510.298102
+      },
+      {
+        "stage": "pretraining",
+        "step": 41345,
+        "tokens": 1016094720,
+        "state_sha256": "5f563c3ca783a9cd057d1eb3fcaa1e929b6bb27f1939aa58b778417c3f693377",
+        "device": "cpu",
+        "dtype": "float32",
+        "tokens_per_language": 12288,
+        "scores": {
+          "ko": 4.05452040831248,
+          "en": 4.231619199117024,
+          "mean": 4.143069803714752
+        },
+        "at": 1795641355.632985
+      }
+    ],
+    "optimizer": {
+      "algorithm": "AdamW, fused CUDA",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "weight_decay_ndim_ge_2": 0.08,
+      "weight_decay_other": 0,
+      "grad_norm_clip": 1,
+      "peak_lr": 0.0011,
+      "warmup_updates": 32,
+      "cosine_min_fraction": 0.12,
+      "lr_progress": "elapsed stage budget rather than number of unique tokens"
+    },
+    "runtime": {
+      "gpu": "Tesla T4, 15360 MiB",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0",
+        "pyarrow": "23.0.1",
+        "huggingface-hub": "1.33.0"
+      }
+    }
+  },
+  "posttraining": {
+    "sampler_and_loss_settings_as_implemented": {
+      "stage_order": [
+        "sft",
+        "reason",
+        "rl"
+      ],
+      "learning_rates": [
+        0.00028,
+        0.00014,
+        3.5e-05
+      ],
+      "optimizer_warmup_steps": 20,
+      "cosine_min_fraction": 0.22,
+      "batch_size": 12,
+      "text_length": 512,
+      "text_native_schema_loss_weights": [
+        [
+          0.5,
+          0.32,
+          0.18
+        ],
+        [
+          0.5,
+          0.38,
+          0.12
+        ],
+        [
+          0.29,
+          0.23,
+          0.13
+        ]
+      ],
+      "conditional_reasoning_draw_probability": [
+        0.05,
+        0.58,
+        0.24
+      ],
+      "public_worked_gsm8k_conditional_on_reasoning": 0.3,
+      "source_note": "Source code represents final curriculum; data and features introduced mid-run (e.g. reading bank). Settings are not observed source counts.",
+      "schema_public_draw_probability": 0.35,
+      "on_policy_groups": 2,
+      "independent_rollouts_per_group": 4,
+      "temperatures": [
+        0.85,
+        1.0,
+        1.2
+      ],
+      "maximum_rollout_decisions": 20,
+      "entropy_bonus": 0.001,
+      "rl_gradient": "leave-one-out reward baseline; per-trajectory horizon normalization; no PPO ratio clipping, no reward-variance standardization, no critic or reference KL",
+      "reward": {
+        "success": 1,
+        "progress": 0.6,
+        "extra_steps": -0.12,
+        "invalid_calls": -0.15,
+        "unfinished": -0.12,
+        "unsolicited_changes_up_to_4": -0.35,
+        "overwrites_up_to_2": -0.25
+      }
+    },
+    "stage_records": {
+      "sft_terminal": {
+        "stage": "sft",
+        "step": 41841,
+        "counts": {
+          "target_tokens": 105953050,
+          "policy_examples": 1004184,
+          "rollouts": 0,
+          "rl_decisions": 0,
+          "policy_gradient_steps": 0,
+          "schema_examples": 167364,
+          "schema_decisions": 397560,
+          "goal_rollouts": 0
+        },
+        "completed": true,
+        "validation": {
+          "single": 0.5833333333333334,
+          "medium": 0.5416666666666666,
+          "long": 0.25,
+          "extended": 0.0,
+          "goal": 0.125,
+          "six_plus": 0.125,
+          "goal_state": 0.125,
+          "goal_amount": 0.0,
+          "goal_handoff": 0.375,
+          "goal_review": 0.0,
+          "average": 0.2222222222222222,
+          "schema_exact": 0.6666666666666666,
+          "response_nll": 3.1912379264831543
+        },
+        "consumed": 20853.761210640998,
+        "parent_stage": "pretraining"
+      },
+      "reason_terminal": {
+        "stage": "reason",
+        "step": 20074,
+        "counts": {
+          "target_tokens": 19674343,
+          "policy_examples": 481776,
+          "rollouts": 0,
+          "rl_decisions": 0,
+          "policy_gradient_steps": 0,
+          "schema_examples": 80296,
+          "schema_decisions": 191356,
+          "goal_rollouts": 0,
+          "grounded_reading_examples": 2981
+        },
+        "completed": true,
+        "validation": {
+          "single": 1.0,
+          "medium": 0.875,
+          "long": 0.9166666666666666,
+          "extended": 0.9166666666666666,
+          "goal": 0.75,
+          "six_plus": 0.9166666666666666,
+          "goal_state": 0.75,
+          "unexpected_change_rate": 0.10833333333333334,
+          "unexpected_overwrite_rate": 0.0,
+          "goal_amount": 1.0,
+          "goal_handoff": 1.0,
+          "goal_review": 0.25,
+          "average": 0.8657407407407407,
+          "schema_exact": 0.7083333333333334,
+          "response_nll": 3.574544072151184
+        },
+        "consumed": 10870.854574684,
+        "parent_stage": "sft"
+      },
+      "rl_delivered": {
+        "stage": "rl",
+        "step": 2467,
+        "counts": {
+          "target_tokens": 3008271,
+          "policy_examples": 59208,
+          "rollouts": 19736,
+          "rl_decisions": 156757,
+          "policy_gradient_steps": 182,
+          "schema_examples": 9868,
+          "schema_decisions": 23522,
+          "goal_rollouts": 5656,
+          "grounded_reading_examples": 3630,
+          "long_rollouts": 10080,
+          "extended_rollouts": 3860,
+          "long_successes": 9302,
+          "extended_successes": 3513,
+          "rl_forward_frames": 79820,
+          "rl_backward_decisions": 80067
+        },
+        "completed": false,
+        "validation": {
+          "single": 1.0,
+          "medium": 0.875,
+          "long": 0.9583333333333334,
+          "extended": 0.9166666666666666,
+          "goal": 0.7916666666666666,
+          "six_plus": 0.9375,
+          "goal_state": 0.7916666666666666,
+          "unexpected_change_rate": 0.09166666666666666,
+          "unexpected_overwrite_rate": 0.0,
+          "goal_amount": 1.0,
+          "goal_handoff": 1.0,
+          "goal_review": 0.375,
+          "average": 0.8888888888888888,
+          "schema_exact": 0.7083333333333334,
+          "response_nll": 3.182964324951172
+        },
+        "score": 0.8326425789727103
+      },
+      "rl_terminal": {
+        "stage": "rl",
+        "step": 22304,
+        "counts": {
+          "target_tokens": 26999838,
+          "policy_examples": 535296,
+          "rollouts": 178432,
+          "rl_decisions": 2101776,
+          "policy_gradient_steps": 1118,
+          "schema_examples": 89216,
+          "schema_decisions": 212771,
+          "goal_rollouts": 55936,
+          "grounded_reading_examples": 32352,
+          "long_rollouts": 160340,
+          "extended_rollouts": 81144,
+          "long_successes": 150388,
+          "extended_successes": 75392,
+          "rl_forward_frames": 574287,
+          "rl_backward_decisions": 576201
+        },
+        "completed": true,
+        "validation": {
+          "single": 1.0,
+          "medium": 0.625,
+          "long": 0.375,
+          "extended": 0.08333333333333333,
+          "goal": 0.75,
+          "six_plus": 0.22916666666666666,
+          "goal_state": 0.75,
+          "unexpected_change_rate": 0.175,
+          "unexpected_overwrite_rate": 0.0,
+          "goal_amount": 1.0,
+          "goal_handoff": 1.0,
+          "goal_review": 0.25,
+          "average": 0.5324074074074073,
+          "schema_exact": 0.7916666666666666,
+          "response_nll": 3.056116223335266
+        },
+        "consumed": 24318.616387553004,
+        "parent_stage": "reason",
+        "rl_difficulty": {
+          "floor": 2,
+          "window_band": 2,
+          "updates": 33,
+          "success_sum": 31.375,
+          "changing": 1,
+          "promotions": 2
+        }
+      }
+    },
+    "selected_score": 0.8326425789727103,
+    "weighted_tools": "(single + medium + 2*long + 2*extended + 3*goal)/9",
+    "numerator_selection": "0.88*weighted_tools + 0.12*schema_exact - 0.01*min(12,response_nll) - 0.03*unexpected_change_rate",
+    "dev_protocol": {
+      "cases_in_each_named_task_group": 24,
+      "explicit_six_plus_cases": 48,
+      "goal_cases": 24,
+      "evidence": "personal_slm/posttrain.py (default --dev-cases=24), personal_slm/rollout.py::evaluate_tools; 24 explicit long (6..10) and 24 extended (12..16). Fixed dev worlds. See rl-checkpoint-development.json for absolute counts."
+    }
+  },
+  "native_heldout": {
+    "tool_world": {
+      "single": {
+        "tasks": 60,
+        "passed": 50,
+        "with_change": 4,
+        "with_overwrite": 4,
+        "change_events": 4,
+        "overwrite_events": 4
+      },
+      "medium": {
+        "tasks": 60,
+        "passed": 28,
+        "with_change": 30,
+        "with_overwrite": 15,
+        "change_events": 31,
+        "overwrite_events": 15
+      },
+      "long": {
+        "tasks": 60,
+        "passed": 15,
+        "with_change": 28,
+        "with_overwrite": 17,
+        "change_events": 31,
+        "overwrite_events": 17
+      },
+      "extended": {
+        "tasks": 60,
+        "passed": 8,
+        "with_change": 33,
+        "with_overwrite": 21,
+        "change_events": 44,
+        "overwrite_events": 23
+      },
+      "goal": {
+        "tasks": 60,
+        "passed": 49,
+        "with_change": 11,
+        "with_overwrite": 0,
+        "change_events": 14,
+        "overwrite_events": 0
+      }
+    },
+    "summary": {
+      "tool_scores": {
+        "single": 0.8333333333333334,
+        "medium": 0.4666666666666667,
+        "long": 0.25,
+        "extended": 0.13333333333333333,
+        "goal": 0.8166666666666667,
+        "six_plus": 0.19166666666666668,
+        "goal_state": 0.8166666666666667,
+        "unexpected_change_rate": 0.35333333333333333,
+        "unexpected_overwrite_rate": 0.19,
+        "goal_amount": 1.0,
+        "goal_handoff": 1.0,
+        "goal_review": 0.45,
+        "average": 0.501851851851852
+      },
+      "korean_foundations": {
+        "general_knowledge": {
+          "correct": 42,
+          "total": 176,
+          "accuracy": 0.23863636363636365,
+          "chance": 0.2,
+          "truncated": 0
+        },
+        "reading": {
+          "correct": 110,
+          "total": 447,
+          "accuracy": 0.24608501118568232,
+          "chance": 0.25,
+          "truncated": 0
+        }
+      },
+      "manual_tools_passed": 5,
+      "manual_tools_total": 7,
+      "reasoning_correct": 19,
+      "reasoning_total": 36,
+      "korean_transfer_correct": 1,
+      "korean_transfer_total": 10,
+      "gsm8k_correct": 1,
+      "gsm8k_total": 60,
+      "open_korean": 10,
+      "schema_scores": {
+        "public": {
+          "correct": 41,
+          "name_correct": 60,
+          "reachable": 49,
+          "total": 60,
+          "exact_rate": 0.6833333333333333
+        },
+        "korean": {
+          "correct": 37,
+          "name_correct": 47,
+          "reachable": 58,
+          "total": 60,
+          "exact_rate": 0.6166666666666667
+        }
+      },
+      "response_nll": 3.584423780441284,
+      "evaluated_weight_sha256": "a42ec8064eacfe2fc034dbe230e5726a67cb2d0b0a121f486b1f2ccc286ab930"
+    },
+    "human_dialogue": 2
+  },
+  "resources": {
+    "stage_hours": {
+      "base": 22.58218164557361,
+      "sft": 5.792711447400277,
+      "reason": 3.0196818263011114,
+      "rl": 6.7551712187647235
+    },
+    "estimated_compute_units": 49.59,
+    "usd_usage_equivalent": {
+      "currency": "USD",
+      "amount": 4.95,
+      "reference_product": "Google Colab Pay As You Go (U.S., prepaid)",
+      "pack_compute_units": 100,
+      "pack_price_usd": 9.99,
+      "price_checked_on": "2026-11-27",
+      "price_source_url": "https://colab.research.google.com/signup?hl=en&gl=US",
+      "actual_payment_usd": null
+    },
+    "measured_kwh": null,
+    "measured_kg_co2e": null
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>G0 에이전트</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 8.5h11.5V4m-7 9h12V8.5M10 17.5h10m-10 0v3h10" stroke-width="2.2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7h5"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M3 10.5 8.5 5h11v11L14 21H3zM8.5 5v5.5H3M8 15h7"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="3"/><path d="M8 7h8m-8 5h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v14c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5zM12 6v14"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h14v12L14 21H5zM14 21v-5.5h5M8.5 8h7M8.5 11.5h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="m8.5 13.5 6.8-6.8a2.5 2.5 0 0 1 3.5 3.5l-8.2 8.2a4.2 4.2 0 0 1-6-6l9.1-9.1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" stroke-width="2"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zM8 9h8m-8 4h5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 8h8m4 0h6M3 16h4m4 0h10"/><circle cx="13" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="identity"><span class="mark"><svg class="icon"><use href="#i-mark"/></svg></span><strong>G0</strong><span class="slash">/</span><span class="product">에이전트</span></div>
+    <nav aria-label="대화 관리">
+      <div class="menu-wrap"><button id="history-toggle" class="icon-button" aria-label="대화 목록" title="대화 목록" aria-expanded="false" aria-controls="history"><svg class="icon"><use href="#i-history"/></svg></button>
+        <div id="history" class="popover" hidden><h2>대화 목록</h2><div id="history-list"></div></div></div>
+      <button id="new-chat" class="new-button"><svg class="icon"><use href="#i-plus"/></svg>새 대화</button>
+    </nav>
+  </header>
+
+  <main id="viewport" aria-label="대화">
+    <div class="column">
+      <section id="welcome" aria-labelledby="welcome-title">
+        <span class="welcome-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
+        <h1 id="welcome-title">무엇을 함께 할까요?</h1>
+        <div class="examples" aria-label="예시 요청">
+          <button data-prompt="18 × 12를 계산하고 그 값에 3을 더해 줘."><svg class="icon"><use href="#i-calc"/></svg>계산 이어가기</button>
+          <button data-prompt="웹에서 ‘경복궁’을 검색하고 첫 번째 결과를 열어 줘."><svg class="icon"><use href="#i-search"/></svg>자료 찾아보기</button>
+        </div>
+      </section>
+      <div id="transcript"></div>
+    </div>
+  </main>
+
+  <footer class="dock"><div class="column">
+    <div id="notice" role="status" hidden><span></span><button id="reconnect" hidden>다시 연결</button></div>
+    <form id="composer">
+      <div id="attachment" hidden><svg class="icon"><use href="#i-note"/></svg><span></span><button type="button" aria-label="첨부 해제"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <label class="sr-only" for="message">작업 요청</label>
+      <textarea id="message" placeholder="G0에 작업을 맡겨 보세요" rows="1" maxlength="12000"></textarea>
+      <div class="controls">
+        <button type="button" class="icon-button" id="attach" aria-label="텍스트 파일 첨부" title="텍스트 파일 첨부"><svg class="icon"><use href="#i-attach"/></svg></button>
+        <input type="file" id="file-input" accept="text/*,.md,.csv,.json,.log,.py,.js" hidden>
+        <span class="divider"></span>
+        <label class="budget"><svg class="icon"><use href="#i-sliders"/></svg><select id="budget" aria-label="모델 계획 토큰 예산"><option value="0">계획 끄기</option><option value="24">짧은 계획</option><option value="64" selected>기본 계획</option><option value="128">긴 계획</option></select><svg class="icon tiny"><use href="#i-chevron"/></svg></label>
+        <button id="send" type="submit" aria-label="메시지 보내기" title="메시지 보내기" disabled><svg class="icon"><use href="#i-send"/></svg></button>
+      </div>
+    </form>
+    <div class="runtime"><span id="runtime">G0 66M</span><span id="live-status" role="status">연결 중</span></div>
+  </div></footer>
+</body>
+</html>

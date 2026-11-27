@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "language": "en",
+      "repository": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "shards": [
+        {
+          "path": "sample/10BT/000_00000.parquet",
+          "sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+          "bytes": 2152819114
+        }
+      ],
+      "documents": 90000,
+      "sample_sha256": "e2757901ef190466c540b86ea4ede9bcf0d369805ae0cdbfea6a352d104afdd5",
+      "path": "en.jsonl.gz"
+    },
+    {
+      "language": "ko",
+      "repository": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "shards": [
+        {
+          "path": "data/kor_Hang/train/000_00000.parquet",
+          "sha256": "0bb6e638ec00d09a7e62ea2ef60eb31a663edfc1da0a29441d3a6d6a6f79c7ec",
+          "bytes": 4844133014
+        }
+      ],
+      "documents": 22000,
+      "sample_sha256": "182b2e0fb64e3056e751b86eb61f7737f0eb008ed7306980e2e31052839e1b75",
+      "path": "ko.jsonl.gz"
+    }
+  ],
+  "tokenizer_sha256": "279ec2c15c761090aedc3d01fcd64a10308e813ff606f46a31d6a3311459d906"
+}

@@ -1,0 +1,38 @@
+{
+  "stage": "reason",
+  "step": 20074,
+  "consumed": 10870.854574684,
+  "counts": {
+    "target_tokens": 19674343,
+    "policy_examples": 481776,
+    "rollouts": 0,
+    "rl_decisions": 0,
+    "policy_gradient_steps": 0,
+    "schema_examples": 80296,
+    "schema_decisions": 191356,
+    "goal_rollouts": 0,
+    "grounded_reading_examples": 2981
+  },
+  "completed": true,
+  "best": -1.0,
+  "tokenizer": "279ec2c15c761090aedc3d01fcd64a10308e813ff606f46a31d6a3311459d906",
+  "parent_stage": "sft",
+  "validation": {
+    "single": 1.0,
+    "medium": 0.875,
+    "long": 0.9166666666666666,
+    "extended": 0.9166666666666666,
+    "goal": 0.75,
+    "six_plus": 0.9166666666666666,
+    "goal_state": 0.75,
+    "unexpected_change_rate": 0.10833333333333334,
+    "unexpected_overwrite_rate": 0.0,
+    "goal_amount": 1.0,
+    "goal_handoff": 1.0,
+    "goal_review": 0.25,
+    "average": 0.8657407407407407,
+    "schema_exact": 0.7083333333333334,
+    "response_nll": 3.574544072151184
+  },
+  "curriculum_progress": 1.0
+}

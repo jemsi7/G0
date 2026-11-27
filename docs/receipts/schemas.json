@@ -1,0 +1,23 @@
+{
+  "repository": "HuggingFaceTB/smoltalk",
+  "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+  "selection": "single call with supported benign schemas; test inputs excluded from training",
+  "splits": {
+    "test": {
+      "count": 176,
+      "source_rows": 4377,
+      "source": "data/apigen-80k/test-00000-of-00001.parquet",
+      "source_sha256": "110a48ade4c4b424d86edd45bfa95b6c2656f120f244340c44bc7e33f07fc89b",
+      "file": "schemas-test.jsonl.gz",
+      "sha256": "664928c242ea713952c05152dc4db5fc99b4579c0c2bf848871bbb67db72c3e2"
+    },
+    "train": {
+      "count": 3077,
+      "source_rows": 83144,
+      "source": "data/apigen-80k/train-00000-of-00001.parquet",
+      "source_sha256": "e6d92ab86e12ba8680b2772fb7835617722a1a6088717cf3bc6c7e0582c7db75",
+      "file": "schemas-train.jsonl.gz",
+      "sha256": "e6c3ebc21e7da321e97ff93d9ced12c3dc2fa229cd354dab7459b6edf66cb1d8"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "stage": "rl",
+  "step": 22304,
+  "consumed": 24318.616387553004,
+  "counts": {
+    "target_tokens": 26999838,
+    "policy_examples": 535296,
+    "rollouts": 178432,
+    "rl_decisions": 2101776,
+    "policy_gradient_steps": 1118,
+    "schema_examples": 89216,
+    "schema_decisions": 212771,
+    "goal_rollouts": 55936,
+    "grounded_reading_examples": 32352,
+    "long_rollouts": 160340,
+    "extended_rollouts": 81144,
+    "long_successes": 150388,
+    "extended_successes": 75392,
+    "rl_forward_frames": 574287,
+    "rl_backward_decisions": 576201
+  },
+  "completed": true,
+  "best": 0.8326425789727103,
+  "tokenizer": "279ec2c15c761090aedc3d01fcd64a10308e813ff606f46a31d6a3311459d906",
+  "parent_stage": "reason",
+  "validation": {
+    "single": 1.0,
+    "medium": 0.625,
+    "long": 0.375,
+    "extended": 0.08333333333333333,
+    "goal": 0.75,
+    "six_plus": 0.22916666666666666,
+    "goal_state": 0.75,
+    "unexpected_change_rate": 0.175,
+    "unexpected_overwrite_rate": 0.0,
+    "goal_amount": 1.0,
+    "goal_handoff": 1.0,
+    "goal_review": 0.25,
+    "average": 0.5324074074074073,
+    "schema_exact": 0.7916666666666666,
+    "response_nll": 3.056116223335266
+  },
+  "curriculum_progress": 0.9999801527706818,
+  "rl_difficulty": {
+    "floor": 2,
+    "window_band": 2,
+    "updates": 33,
+    "success_sum": 31.375,
+    "changing": 1,
+    "promotions": 2
+  }
+}

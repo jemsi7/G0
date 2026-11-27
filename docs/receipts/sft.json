@@ -1,0 +1,34 @@
+{
+  "stage": "sft",
+  "step": 41841,
+  "consumed": 20853.761210640998,
+  "counts": {
+    "target_tokens": 105953050,
+    "policy_examples": 1004184,
+    "rollouts": 0,
+    "rl_decisions": 0,
+    "policy_gradient_steps": 0,
+    "schema_examples": 167364,
+    "schema_decisions": 397560,
+    "goal_rollouts": 0
+  },
+  "completed": true,
+  "best": -1.0,
+  "tokenizer": "279ec2c15c761090aedc3d01fcd64a10308e813ff606f46a31d6a3311459d906",
+  "parent_stage": "pretraining",
+  "validation": {
+    "single": 0.5833333333333334,
+    "medium": 0.5416666666666666,
+    "long": 0.25,
+    "extended": 0.0,
+    "goal": 0.125,
+    "six_plus": 0.125,
+    "goal_state": 0.125,
+    "goal_amount": 0.0,
+    "goal_handoff": 0.375,
+    "goal_review": 0.0,
+    "average": 0.2222222222222222,
+    "schema_exact": 0.6666666666666666,
+    "response_nll": 3.1912379264831543
+  }
+}

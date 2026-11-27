@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G0 · 개인 비서</title>
+<style>
+:root{font-family:Inter,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#182720;background:#f6f8f5;font-synthesis:none;--line:#d4dcd5;--accent:#205d43;--muted:#53665b}
+*{box-sizing:border-box}body{margin:0}button,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #43835d;outline-offset:3px}button:disabled{cursor:wait;opacity:.55}header{height:65px;padding:0 clamp(16px,4vw,64px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:white}.symbol{width:24px;height:31px;position:relative;border:2px solid var(--accent);border-radius:2px 6px 6px 2px;transform:rotate(-6deg)}.symbol:before{content:"";position:absolute;height:100%;width:2px;background:var(--accent);left:5px}.brand{font-size:24px;font-weight:800}.subtitle{font-size:14px;color:var(--muted)}
+.layout{max-width:1350px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:calc(100dvh - 65px)}main{display:flex;flex-direction:column;min-width:0;height:calc(100dvh - 65px)}#conversation{overflow-y:auto;flex:1;padding:clamp(24px,5vw,70px) clamp(18px,5.5vw,84px) 28px;scroll-behavior:smooth}.welcome{margin:clamp(32px,8vh,110px) 0 30px;max-width:650px}.welcome h1{font-size:clamp(31px,4vw,53px);font-weight:630;line-height:1.18;letter-spacing:-.065em;margin:0 0 28px}.examples{display:flex;gap:8px;flex-wrap:wrap}.examples button,.mobile-toggle{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:5px;font-size:14px}.examples button:hover{border-color:var(--accent);color:var(--accent)}.turn{margin-bottom:27px;max-width:760px}.user{font-size:16px;font-weight:650;margin:0 0 12px;line-height:1.5;overflow-wrap:anywhere}.answer{border-left:3px solid #739980;padding:2px 0 2px 15px;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.turn details{margin:9px 0 0 18px;font-size:13px;color:var(--muted)}summary{cursor:pointer}.trace{padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.composer{background:#f6f8f5;padding:12px clamp(16px,5.5vw,84px) 24px}.inputbox{background:white;border:1px solid #a6b8aa;border-radius:10px;display:flex;align-items:flex-end;gap:8px;padding:11px 10px 11px 14px}.inputbox:focus-within{border-color:var(--accent)}textarea{width:100%;min-height:44px;max-height:150px;border:0;resize:vertical;line-height:1.5;padding:9px 2px;color:inherit;background:transparent}textarea:focus-visible{outline:none}.send{background:var(--accent);border:0;border-radius:6px;color:white;padding:11px 17px;white-space:nowrap;font-weight:600}.status{min-height:20px;margin:5px 2px 0;font-size:13px;color:var(--muted)}
+aside{border-left:1px solid var(--line);padding:36px 24px;background:#eef3ee;overflow-y:auto;max-height:calc(100dvh - 65px)}aside h2{font-size:19px;margin:0;padding-bottom:10px;border-bottom:1px solid #b8c8ba}aside section+section{margin-top:40px}.entry{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.entry strong{font-size:14px}.entry p{font-size:14px;line-height:1.55;margin:5px 0;white-space:pre-wrap;color:#354a3c}.empty{font-size:13px;color:var(--muted);line-height:1.6}.mobile-toggle{display:none;margin-left:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:740px){header{height:55px}.layout{display:block;min-height:calc(100dvh - 55px)}main{height:calc(100dvh - 55px)}.mobile-toggle{display:block}aside{display:none;position:fixed;inset:55px 0 0 auto;width:min(90vw,360px);max-height:none;z-index:3;box-shadow:-8px 12px 30px #253d2822}aside.open{display:block}.welcome{margin-top:30px}.composer{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#conversation{scroll-behavior:auto}}
+.tools-open{margin-left:auto;background:white;border:1px solid var(--line);border-radius:5px;padding:8px 12px;font-size:14px}
+.tools-open:hover,.dialog-close:hover{border-color:var(--accent)}.mobile-toggle{margin-left:0}
+dialog{width:min(700px,calc(100% - 28px));max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:12px;color:inherit;background:#f8faf7}
+dialog::backdrop{background:#18272070}.schema-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:white;border-bottom:1px solid var(--line)}
+.schema-head h2{margin:0;font-size:21px}.dialog-close,.copy{border:1px solid var(--line);border-radius:5px;background:white;padding:6px 11px}
+.schema-body{padding:18px 22px;display:grid;gap:13px}.schema-body label,.schema-body summary{display:block;font-size:14px;font-weight:650}
+.schema-body textarea{display:block;margin-top:5px;background:white;border:1px solid #a6b8aa;border-radius:6px;padding:9px 10px;resize:vertical}
+.schema-body textarea.code{font:13px/1.5 ui-monospace,monospace;max-height:50dvh}.schema-body summary{cursor:pointer;color:var(--muted)}
+.schema-body .send{justify-self:start}.schema-body output pre{border-left:3px solid #739980;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px;padding-left:12px;font:13px/1.6 ui-monospace,monospace}
+@media(max-width:460px){header{gap:8px}.tools-open,.mobile-toggle{padding:7px 9px;font-size:13px}.schema-body,.schema-head{padding:14px}.schema-head h2{font-size:18px}}
+.undo{display:inline-block;margin:8px 0 0 18px;padding:5px 0;background:none;border:0;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}.undo:disabled{opacity:.6}.undone{margin:8px 0 0 18px;color:var(--muted);font-size:13px}
+</style></head><body>
+<header><span class="symbol" aria-hidden="true"></span><span class="brand">G0</span><span class="subtitle">개인 비서</span><button class="tools-open" id="tools-open" aria-haspopup="dialog">함수 호출</button><button class="mobile-toggle" id="drawer" aria-expanded="false" aria-controls="saved">메모 · 할 일</button></header>
+<div class="layout"><main><div id="conversation" aria-live="polite"><section class="welcome" id="welcome"><h1>무엇을 함께 할까요?</h1><div class="examples"><button data-q="‘4800 * 3’의 값을 계산해 줘">계산하기</button><button data-q="‘여행 준비’ 메모에 ‘신분증 챙기기’를 적어 줘">메모 남기기</button><button data-q="할 일에 ‘예약 확인’ 추가해 줘">할 일 등록</button></div></section><div id="turns"></div></div><form class="composer" id="form"><div class="inputbox"><label class="sr" for="input">비서에게 보낼 메시지</label><textarea id="input" rows="1" maxlength="2400" required placeholder="메시지를 입력하세요"></textarea><button class="send" id="send">보내기</button></div><p class="status" id="status" role="status"></p></form></main>
+<aside id="saved"><section><h2>메모</h2><div id="notes"></div></section><section><h2>할 일</h2><div id="tasks"></div></section></aside></div>
+<dialog id="schema-dialog" aria-labelledby="schema-title">
+  <div class="schema-head"><h2 id="schema-title">함수 호출 JSON</h2><button class="dialog-close" id="schema-close" type="button">닫기</button></div>
+  <form id="schema-form" class="schema-body">
+    <label for="schema-request">요청<textarea id="schema-request" rows="2" maxlength="2400" required>‘작은 정원’이라는 책을 도서관에서 찾아 줘.</textarea></label>
+    <label for="schema-tools">사용할 함수 스키마<textarea class="code" id="schema-tools" rows="6" maxlength="45000" spellcheck="false" required></textarea></label>
+    <details><summary>앞선 도구의 결과 입력</summary><label class="sr" for="schema-observed">관측값 JSON 배열</label><textarea class="code" id="schema-observed" rows="2" spellcheck="false">[]</textarea></details>
+    <button class="send" id="schema-send">호출 JSON 만들기</button>
+    <span class="status" role="status" id="schema-status"></span>
+    <output id="schema-result" hidden><pre id="schema-json"></pre><button class="copy" type="button" id="schema-copy">JSON 복사</button></output>
+  </form>
+</dialog>
+<script>
+const el=id=>document.getElementById(id), make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const input=el('input'),status=el('status');let pending=null;
+function drawTurn(t){
+  const row=make('article',undefined,'turn');
+  row.append(make('p',t.user,'user'),make('p',t.answer,'answer'));
+  if(t.trace.length){
+    const details=make('details');
+    details.append(make('summary','도구 실행 '+t.trace.length+'회'));
+    for(const h of t.trace){
+      const result=(h.ok?'✓ ':'× ')+h.call.name+'('+h.call.args.join(', ')+')\n'+h.value;
+      details.append(make('div',result,'trace'));
+    }
+    row.append(details);
+  }
+  if(t.can_undo){
+    const button=make('button','이 요청의 변경 되돌리기','undo');
+    button.type='button';
+    button.onclick=()=>undoTurn(t.id,button);
+    row.append(button);
+  }else if(t.undone){
+    row.append(make('p','변경을 되돌렸습니다.','undone'));
+  }
+  return row;
+}
+async function undoTurn(id,button){
+  if(button.disabled)return;
+  button.disabled=true;
+  try{
+    const r=await fetch('/undo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+    const result=await r.json();
+    if(!r.ok)throw Error(result.error||'변경을 되돌릴 수 없습니다.');
+    await refresh();
+    status.textContent='요청 전의 메모와 할 일로 되돌렸습니다.';
+  }catch(e){
+    status.textContent=e.message;
+    button.disabled=false;
+  }
+}
+function drawStore(id,items,empty){const dest=el(id);dest.replaceChildren();if(!items.length){dest.append(make('p',empty,'empty'));return}for(const [key,val] of items){const row=make('div',undefined,'entry'); if(id==='notes'){row.append(make('strong',key),make('p',val))}else{row.append(make('p',(val?'☑  ':'☐  ')+key))}dest.append(row)}}
+async function refresh(){const r=await fetch('/state');if(!r.ok)throw Error('저장된 내용을 불러올 수 없습니다.');const s=await r.json();el('welcome').hidden=!!s.turns.length;el('turns').replaceChildren(...s.turns.map(drawTurn));drawStore('notes',Object.entries(s.notes),'저장한 메모가 여기에 표시됩니다.');drawStore('tasks',Object.entries(s.tasks),'등록한 할 일이 여기에 표시됩니다.');el('conversation').scrollTop=el('conversation').scrollHeight}
+async function submit(e){e.preventDefault();const q=input.value.trim();if(!q||el('send').disabled)return;if(!pending||pending.q!==q)pending={id:crypto.randomUUID(),q};el('send').disabled=true;input.readOnly=true;status.textContent='비서가 요청을 처리하고 있습니다.';try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:pending.id,message:q})});const data=await r.json();if(!r.ok)throw Error(data.error||'요청에 실패했습니다.');await refresh();pending=null;input.value='';status.textContent=''}catch(e){status.textContent=e.message}finally{el('send').disabled=false;input.readOnly=false;input.focus()}}
+el('form').addEventListener('submit',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();el('form').requestSubmit()}});document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{input.value=b.dataset.q;input.focus()});el('drawer').onclick=()=>{const open=el('saved').classList.toggle('open');el('drawer').setAttribute('aria-expanded',String(open))};refresh().catch(e=>status.textContent=e.message);
+const exampleTools=[
+  {name:'find_library_book',description:'서명으로 도서관의 소장 자료를 검색합니다.',parameters:{type:'object',properties:{title:{type:'string',description:'찾을 책의 제목'}},required:['title']}},
+  {name:'find_meeting_room',description:'인원에 맞는 회의실을 검색합니다.',parameters:{type:'object',properties:{people:{type:'integer',description:'참석 인원',minimum:1}},required:['people']}}
+];
+el('schema-tools').value=JSON.stringify(exampleTools,null,2);
+el('tools-open').onclick=()=>{el('schema-dialog').showModal();el('schema-request').focus()};
+el('schema-close').onclick=()=>el('schema-dialog').close();
+el('schema-form').onsubmit=async e=>{
+  e.preventDefault();const busy=el('schema-send'),info=el('schema-status');if(busy.disabled)return;
+  busy.disabled=true;el('schema-result').hidden=true;info.textContent='모델이 함수와 인자를 선택하고 있습니다.';
+  try{
+    let tools,observed;
+    try{tools=JSON.parse(el('schema-tools').value);observed=JSON.parse(el('schema-observed').value||'[]')}
+    catch{throw Error('함수 스키마와 관측값의 JSON 문법을 확인해 주세요.')}
+    const r=await fetch('/tool-call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request:el('schema-request').value,tools,observed})});
+    const data=await r.json();if(!r.ok)throw Error(data.error||'호출 작성에 실패했습니다.');
+    el('schema-json').textContent=JSON.stringify(data,null,2);el('schema-result').hidden=false;
+    info.textContent=data.status==='missing_arguments'?'필요한 인자: '+data.missing.join(', '):data.status==='no_call'?'모델이 호출할 함수를 선택하지 않았습니다.':'';
+  }catch(error){info.textContent=error.message}finally{busy.disabled=false}
+};
+el('schema-copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('schema-json').textContent);el('schema-status').textContent='JSON을 복사했습니다.'}catch{el('schema-status').textContent='결과를 선택해 복사해 주세요.'}};
+</script></body></html>

@@ -1,0 +1,23 @@
+{
+  "repository": "klue/klue",
+  "subset": "mrc",
+  "split": "train",
+  "revision": "349481ec73fff722f88e0453ca05c77a447d967c",
+  "source": "https://huggingface.co/datasets/klue/klue/resolve/349481ec73fff722f88e0453ca05c77a447d967c/mrc/train-00000-of-00001.parquet",
+  "license": "CC BY-SA 4.0",
+  "attribution": "KLUE contributors, KLUE Korean Language Understanding Evaluation",
+  "modification": "Answer-bearing passages shortened. Korean question, answer and optional exact evidence formatted as chat.",
+  "raw_sha256": "45fcfd50b99aed4cd55c8c5856e42aa4a5139808cc36b36994b3c1991aca93dd",
+  "data_sha256": "a890dd44666111895c02e8a79e6685e1a898db1b8d39915e9282f59aec27be63",
+  "tokenizer_sha256": "279ec2c15c761090aedc3d01fcd64a10308e813ff606f46a31d6a3311459d906",
+  "counts": {
+    "official_rows": 17554,
+    "answerable": 12016,
+    "unanswerable": 5516,
+    "with_evidence": 4803,
+    "sealed": 0,
+    "filtered": 22
+  },
+  "max_tokens": 512,
+  "examples": 17532
+}

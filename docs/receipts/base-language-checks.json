@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "pretraining",
+    "step": 1511,
+    "tokens": 37134336,
+    "state_sha256": "fda060b331d2378823a1455281abd8ecf6435a275428d1f4b74457cafd1d3475",
+    "device": "cpu",
+    "dtype": "float32",
+    "tokens_per_language": 12288,
+    "scores": {
+      "ko": 4.7859141031901045,
+      "en": 4.826875289281209,
+      "mean": 4.806394696235657
+    },
+    "at": 1795598960.934206
+  },
+  {
+    "stage": "pretraining",
+    "step": 8256,
+    "tokens": 202899456,
+    "state_sha256": "37c0868cc22c412e1833f3ad94f59feaef48bc1cb2ec0bb2bed2e3b4e0f54334",
+    "device": "cpu",
+    "dtype": "float32",
+    "tokens_per_language": 12288,
+    "scores": {
+      "ko": 4.267808437347412,
+      "en": 4.535930871963501,
+      "mean": 4.4018696546554565
+    },
+    "at": 1795606510.298102
+  },
+  {
+    "stage": "pretraining",
+    "step": 41345,
+    "tokens": 1016094720,
+    "state_sha256": "5f563c3ca783a9cd057d1eb3fcaa1e929b6bb27f1939aa58b778417c3f693377",
+    "device": "cpu",
+    "dtype": "float32",
+    "tokens_per_language": 12288,
+    "scores": {
+      "ko": 4.05452040831248,
+      "en": 4.231619199117024,
+      "mean": 4.143069803714752
+    },
+    "at": 1795641355.632985
+  }
+]

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+launcher_root=$(CDPATH= cd -P -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH="$launcher_root${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONSAFEPATH=1
+python_override="${G0_PYTHON:-${GYEOT_PYTHON:-}}"
+if [ -n "$python_override" ]; then
+    exec "$python_override" -m personal_slm.harness "$@"
+fi
+for interpreter in python3 /Library/Frameworks/Python.framework/Versions/3.13/bin/python3; do
+    if command -v "$interpreter" >/dev/null 2>&1 && "$interpreter" -c 'import torch, numpy, tokenizers, safetensors' 2>/dev/null; then
+        exec "$interpreter" -m personal_slm.harness "$@"
+    fi
+done
+echo "Python에서 torch, numpy, tokenizers, safetensors를 불러올 수 없습니다. G0_PYTHON으로 사용할 인터프리터를 지정하세요." >&2
+exit 1
