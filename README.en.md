@@ -10,7 +10,7 @@
 
 </div>
 
-> **The final G0 weights and tokenizer are on Hugging Face.** Anyone can read the model card and evaluation results. Only the repository owner currently has download access. [Model card](https://huggingface.co/jemsi7/G0) · [Checkpoint files](https://huggingface.co/jemsi7/G0/tree/6c2159e60914d845f752316cbfc0ff9a88cd4bd0) · [English system card](docs/G0-System-Card-EN.pdf)
+> **The final G0 weights and tokenizer are available without signing in.** [Download weights (133 MB)](https://huggingface.co/jemsi7/G0/resolve/6c2159e60914d845f752316cbfc0ff9a88cd4bd0/model.safetensors?download=true) · [All checkpoint files](https://huggingface.co/jemsi7/G0/tree/00be36c024a2311568ca946319bd504e17959aed) · [Model card](https://huggingface.co/jemsi7/G0) · [English system card](docs/G0-System-Card-EN.pdf)
 
 G0 uses a 10-layer decoder-only Transformer to predict the next token. Its tool-selection policy uses the same weights to score candidate functions and arguments. Its training run on an NVIDIA T4 started with random weights and progressed through pretraining, dialogue and reasoning supervision, and reinforcement learning with verifiable rewards. G0 completed 49/60 goal-only tasks in its native tool environment and 0/40 settlements in a new ledger environment. The examples and training records below describe the systems used for each measurement.
 
@@ -113,8 +113,7 @@ We selected update 2,467 with a score of 0.83264. The selected model completed 4
 git clone https://github.com/jemsi7/G0.git
 cd G0
 python -m pip install -r requirements.txt
-hf auth login
-hf download jemsi7/G0 config.json tokenizer.json model.safetensors stage.json release.json --local-dir weights
+hf download jemsi7/G0 config.json tokenizer.json model.safetensors stage.json release.json --revision 6c2159e60914d845f752316cbfc0ff9a88cd4bd0 --local-dir weights
 python -m personal_slm.harness info --weights weights
 python -m personal_slm.harness tool calc '{"expression":"18 * 12 + 3"}' --weights weights
 ```
@@ -144,6 +143,8 @@ The project’s inference, training and evaluation code is licensed under [Apach
 
 **Checkpoint sharing review (2026-11-28).** We prepared 165,000 examples from three KoMagpie-raw shards for Korean dialogue supervision. The dataset publisher identifies EXAONE 3.0-7.8B-Instruct as the model that generated the questions and Qwen2-72B-Instruct as the model that answered them. [Training shard record](docs/receipts/source-coverage.json) · [KoMagpie card at the revision used](https://huggingface.co/datasets/channelcorp/KoMagpie-raw/blob/62198fb91661d81719d8524dec2c64911757f67b/README.md)
 
-Section 4.2 of the EXAONE 3.0 license permits sharing outputs for research. Section 3.1 restricts using those outputs to develop or improve other models. Section 5(b) of the Qwen2-72B license also restricts using its outputs to improve other large language models outside the Qwen family. We found no separate permission covering this training use and distribution of the resulting G0 weights. Third-party downloads remain on hold, including for noncommercial research. [EXAONE 3.0 license](https://github.com/LG-AI-EXAONE/EXAONE-3.0/blob/144dba848dd3f044065fa57c5d7b3fc1c25abe9f/LICENSE#L52-L91) · [Qwen2-72B license](https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/c867f763ef53f2ea9d9b31ee8501273dedd391eb/LICENSE)
+Section 4.2 of the EXAONE 3.0 license permits sharing outputs for research. Section 3.1 restricts using those outputs to develop or improve other models. Section 5(b) of the Qwen2-72B license also restricts using its outputs to improve other large language models outside the Qwen family. The project found no separate permission for commercial use or further redistribution of the G0 weights trained on these data. [EXAONE 3.0 license](https://github.com/LG-AI-EXAONE/EXAONE-3.0/blob/144dba848dd3f044065fa57c5d7b3fc1c25abe9f/LICENSE#L52-L91) · [Qwen2-72B license](https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/c867f763ef53f2ea9d9b31ee8501273dedd391eb/LICENSE)
+
+If a rights holder requests removal, the maintainer will disable checkpoint downloads on Hugging Face. [Request removal](https://github.com/jemsi7/G0/issues)
 
 In response to a question about commercial use, the KoAlpaca maintainer said the data they created may be used. KLUE specifies CC BY-SA 4.0. The pinned card for the Korean education-filtered corpus gives no separate license. This repository includes aggregate results and evaluation code. [KoAlpaca maintainer’s response](https://github.com/Beomi/KoAlpaca/issues/97#issuecomment-1690862501) · [Training data sources and terms](docs/data-sources.json)

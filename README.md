@@ -10,7 +10,7 @@
 
 </div>
 
-> **G0의 최종 가중치와 토크나이저를 Hugging Face에 게시했습니다.** 모델 카드와 평가 결과는 누구나 볼 수 있습니다. 현재 가중치를 내려받을 수 있는 계정은 저장소 소유자뿐입니다. [모델 카드](https://huggingface.co/jemsi7/G0) · [체크포인트 파일 목록](https://huggingface.co/jemsi7/G0/tree/6c2159e60914d845f752316cbfc0ff9a88cd4bd0) · [국문 시스템 카드](docs/G0-System-Card-KO.pdf)
+> **G0의 최종 가중치와 토크나이저를 로그인 없이 내려받을 수 있습니다.** [가중치 파일(133 MB)](https://huggingface.co/jemsi7/G0/resolve/6c2159e60914d845f752316cbfc0ff9a88cd4bd0/model.safetensors?download=true) · [전체 체크포인트 파일](https://huggingface.co/jemsi7/G0/tree/00be36c024a2311568ca946319bd504e17959aed) · [모델 카드](https://huggingface.co/jemsi7/G0) · [국문 시스템 카드](docs/G0-System-Card-KO.pdf)
 
 G0는 10층 디코더 전용 Transformer로 다음 토큰을 예측합니다. 도구 선택기에서도 같은 가중치로 함수와 인자 후보를 평가합니다. NVIDIA T4 한 대에서 무작위 초기화, 사전학습, 대화·풀이 지도학습, 검증 가능한 보상 학습까지 수행했습니다. 두 가지 결과를 함께 봐야 합니다. 기존 도구 환경에서 목표만 주었을 때는 49/60을 완료했고, 새 정산 장부에서는 0/40을 완료했습니다. 아래 예제와 학습 기록은 이 차이가 어디서 생겼는지 살펴보는 출발점입니다.
 
@@ -113,8 +113,7 @@ selection = 0.88 × tools + 0.12 × schema_exact
 git clone https://github.com/jemsi7/G0.git
 cd G0
 python -m pip install -r requirements.txt
-hf auth login
-hf download jemsi7/G0 config.json tokenizer.json model.safetensors stage.json release.json --local-dir weights
+hf download jemsi7/G0 config.json tokenizer.json model.safetensors stage.json release.json --revision 6c2159e60914d845f752316cbfc0ff9a88cd4bd0 --local-dir weights
 python -m personal_slm.harness info --weights weights
 python -m personal_slm.harness tool calc '{"expression":"18 * 12 + 3"}' --weights weights
 ```
@@ -144,6 +143,8 @@ python -m examples.smoke_pretrain
 
 **체크포인트 공유 검토 (2026-11-28).** G0의 한국어 대화 지도학습용으로 KoMagpie-raw 파일 3개에서 예시 165,000개를 준비했습니다. 데이터 제작자에 따르면 질문은 EXAONE 3.0-7.8B-Instruct가, 답변은 Qwen2-72B-Instruct가 생성했습니다. [학습 파일 기록](docs/receipts/source-coverage.json) · [사용한 버전의 KoMagpie 카드](https://huggingface.co/datasets/channelcorp/KoMagpie-raw/blob/62198fb91661d81719d8524dec2c64911757f67b/README.md)
 
-EXAONE 3.0 약관 제4.2조는 연구 목적으로 출력물을 배포할 수 있도록 합니다. 같은 약관 제3.1조는 그 출력으로 다른 모델을 개발하거나 개선하는 용도를 제한합니다. Qwen2-72B 약관 제5조 (b)도 출력으로 Qwen과 그 파생 모델 이외의 대형 언어 모델을 개선하는 용도를 제한합니다. G0의 학습과 그 가중치 배포를 포괄하는 별도 허가를 확인할 수 없어, 비상업 연구용을 포함한 제3자 다운로드 승인을 보류합니다. [EXAONE 3.0 약관](https://github.com/LG-AI-EXAONE/EXAONE-3.0/blob/144dba848dd3f044065fa57c5d7b3fc1c25abe9f/LICENSE#L52-L91) · [Qwen2-72B 약관](https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/c867f763ef53f2ea9d9b31ee8501273dedd391eb/LICENSE)
+EXAONE 3.0 약관 제4.2조는 연구 목적으로 출력물을 배포할 수 있도록 합니다. 같은 약관 제3.1조는 그 출력으로 다른 모델을 개발하거나 개선하는 용도를 제한합니다. Qwen2-72B 약관 제5조 (b)도 출력으로 Qwen과 그 파생 모델 이외의 대형 언어 모델을 개선하는 용도를 제한합니다. 프로젝트는 이 자료로 학습한 G0 가중치의 상업적 이용과 추가 재배포에 관한 별도 허가를 확인하지 못했습니다. [EXAONE 3.0 약관](https://github.com/LG-AI-EXAONE/EXAONE-3.0/blob/144dba848dd3f044065fa57c5d7b3fc1c25abe9f/LICENSE#L52-L91) · [Qwen2-72B 약관](https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/c867f763ef53f2ea9d9b31ee8501273dedd391eb/LICENSE)
+
+권리자가 공개 중단을 요청하면 Hugging Face에서 체크포인트 다운로드를 중단합니다. [공개 중단 요청](https://github.com/jemsi7/G0/issues)
 
 KoAlpaca 제작자는 상업 이용에 관한 문의에 자체 제작 데이터는 사용할 수 있다고 답했습니다. KLUE는 CC BY-SA 4.0을 명시하며, 한국어 교육 자료를 선별한 데이터셋의 해당 버전에는 별도 라이선스 표기가 없습니다. 이 저장소에서 집계 결과와 평가 코드를 확인할 수 있습니다. [KoAlpaca 제작자 답변](https://github.com/Beomi/KoAlpaca/issues/97#issuecomment-1690862501) · [데이터별 출처와 이용 조건](docs/data-sources.json)

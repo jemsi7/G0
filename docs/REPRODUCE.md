@@ -123,7 +123,7 @@ python -m personal_slm.posttrain --data "$data_dir" --out runs/g0 --stage rl --i
 
 ## 5. 비교 평가 · Running the benchmarks
 
-동결된 다섯 모델의 집계 결과는 [평가 요약](../evaluation/summary.json)에 있습니다. 새 측정은 아래 명령으로 생성한 문항별 결과를 사용합니다. 공개 비교 대상과 문항은 원천에서 내려받으며 G0 체크포인트 접근 권한이 필요합니다.
+동결된 다섯 모델의 집계 결과는 [평가 요약](../evaluation/summary.json)에 있습니다. 새 측정은 아래 명령으로 생성한 문항별 결과를 사용합니다. 비교 대상과 문항은 각각의 원천에서 내려받습니다. G0의 공개 체크포인트는 [설치와 사용](../README.md#설치와-사용)의 명령으로 받습니다.
 
 The [published tables](../evaluation/) contain aggregate results. To reproduce the measurements, run all five models into a new directory, then aggregate those runs. The original hardware was an Apple M5 Pro at FP32. The key `gyeot` identifies G0.
 
