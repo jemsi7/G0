@@ -10,7 +10,7 @@
 
 </div>
 
-> **G0의 최종 가중치와 토크나이저를 로그인 없이 내려받을 수 있습니다.** [가중치 파일(133 MB)](https://huggingface.co/jemsi7/G0/resolve/6c2159e60914d845f752316cbfc0ff9a88cd4bd0/model.safetensors?download=true) · [전체 체크포인트 파일](https://huggingface.co/jemsi7/G0/tree/00be36c024a2311568ca946319bd504e17959aed) · [모델 카드](https://huggingface.co/jemsi7/G0) · [국문 시스템 카드](docs/G0-System-Card-KO.pdf)
+> **Hugging Face에 로그인하고 G0 모델 페이지에서 처음 한 번 접근을 신청하면 가중치와 토크나이저를 바로 받을 수 있습니다.** 운영자 승인은 필요 없습니다. [모델 접근 신청](https://huggingface.co/jemsi7/G0) · [가중치 파일(133 MB)](https://huggingface.co/jemsi7/G0/resolve/6c2159e60914d845f752316cbfc0ff9a88cd4bd0/model.safetensors?download=true) · [전체 체크포인트 파일](https://huggingface.co/jemsi7/G0/tree/47d362cb98644d9e882dd817aebe5c4432e976f8) · [국문 시스템 카드](docs/G0-System-Card-KO.pdf)
 
 G0는 10층 디코더 전용 Transformer로 다음 토큰을 예측합니다. 도구 선택기에서도 같은 가중치로 함수와 인자 후보를 평가합니다. NVIDIA T4 한 대에서 무작위 초기화, 사전학습, 대화·풀이 지도학습, 검증 가능한 보상 학습까지 수행했습니다. 두 가지 결과를 함께 봐야 합니다. 기존 도구 환경에서 목표만 주었을 때는 49/60을 완료했고, 새 정산 장부에서는 0/40을 완료했습니다. 아래 예제와 학습 기록은 이 차이가 어디서 생겼는지 살펴보는 출발점입니다.
 
@@ -109,10 +109,13 @@ selection = 0.88 × tools + 0.12 × schema_exact
 
 ## 설치와 사용
 
+CLI로 받을 때는 먼저 브라우저에서 접근을 신청한 뒤, 같은 Hugging Face 계정으로 CLI에 로그인합니다.
+
 ```sh
 git clone https://github.com/jemsi7/G0.git
 cd G0
 python -m pip install -r requirements.txt
+hf auth login
 hf download jemsi7/G0 config.json tokenizer.json model.safetensors stage.json release.json --revision 6c2159e60914d845f752316cbfc0ff9a88cd4bd0 --local-dir weights
 python -m personal_slm.harness info --weights weights
 python -m personal_slm.harness tool calc '{"expression":"18 * 12 + 3"}' --weights weights

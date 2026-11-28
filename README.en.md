@@ -10,7 +10,7 @@
 
 </div>
 
-> **The final G0 weights and tokenizer are available without signing in.** [Download weights (133 MB)](https://huggingface.co/jemsi7/G0/resolve/6c2159e60914d845f752316cbfc0ff9a88cd4bd0/model.safetensors?download=true) · [All checkpoint files](https://huggingface.co/jemsi7/G0/tree/00be36c024a2311568ca946319bd504e17959aed) · [Model card](https://huggingface.co/jemsi7/G0) · [English system card](docs/G0-System-Card-EN.pdf)
+> **Sign in to Hugging Face and request access once on the G0 model page to download the weights and tokenizer immediately.** Access is granted automatically. [Get model access](https://huggingface.co/jemsi7/G0) · [Download weights (133 MB)](https://huggingface.co/jemsi7/G0/resolve/6c2159e60914d845f752316cbfc0ff9a88cd4bd0/model.safetensors?download=true) · [All checkpoint files](https://huggingface.co/jemsi7/G0/tree/47d362cb98644d9e882dd817aebe5c4432e976f8) · [English system card](docs/G0-System-Card-EN.pdf)
 
 G0 uses a 10-layer decoder-only Transformer to predict the next token. Its tool-selection policy uses the same weights to score candidate functions and arguments. Its training run on an NVIDIA T4 started with random weights and progressed through pretraining, dialogue and reasoning supervision, and reinforcement learning with verifiable rewards. G0 completed 49/60 goal-only tasks in its native tool environment and 0/40 settlements in a new ledger environment. The examples and training records below describe the systems used for each measurement.
 
@@ -109,10 +109,13 @@ We selected update 2,467 with a score of 0.83264. The selected model completed 4
 
 ## Install and run
 
+For CLI downloads, complete the one-time access request in your browser, then sign in to the CLI with the same Hugging Face account.
+
 ```sh
 git clone https://github.com/jemsi7/G0.git
 cd G0
 python -m pip install -r requirements.txt
+hf auth login
 hf download jemsi7/G0 config.json tokenizer.json model.safetensors stage.json release.json --revision 6c2159e60914d845f752316cbfc0ff9a88cd4bd0 --local-dir weights
 python -m personal_slm.harness info --weights weights
 python -m personal_slm.harness tool calc '{"expression":"18 * 12 + 3"}' --weights weights
