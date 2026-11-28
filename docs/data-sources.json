@@ -53,10 +53,12 @@
     "file_prefix": "data/train-",
     "url": "https://huggingface.co/datasets/channelcorp/KoMagpie-raw/tree/62198fb91661d81719d8524dec2c64911757f67b",
     "use": "posttrain, Korean dialogue",
-    "license_audit": "Publisher points to Qwen2-72B-Instruct and EXAONE-3.0-7.8B-Instruct terms. Qwen section 5(b) restricts use of output to improve other LLMs outside Qwen and derivatives. EXAONE section 3.1 restricts other-model development or improvement using outputs and commercial use. No separate reauthorization in project receipts.",
+    "license_audit": "The publisher names EXAONE 3.0 as the source of the questions and Qwen2-72B-Instruct as the source of the answers. EXAONE 3.0 section 4.2 permits research distribution of outputs under the agreement. Section 3.1 restricts using those outputs to develop or improve other models and covers commercial use separately. Qwen section 5(b) addresses improvement of other large language models outside Qwen and its derivatives, with no parameter threshold specified. The project found no separate permission covering this training use and third-party distribution of G0 weights, including for noncommercial research.",
+    "rights_reviewed_on": "2026-11-28",
     "rights_sources": [
-      "https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/LICENSE",
-      "https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct/blob/main/LICENSE"
+      "https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/c867f763ef53f2ea9d9b31ee8501273dedd391eb/LICENSE",
+      "https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct/blob/7f15baedd46858153d817445aff032f4d6cf4939/LICENSE",
+      "https://github.com/LG-AI-EXAONE/EXAONE-3.0/blob/144dba848dd3f044065fa57c5d7b3fc1c25abe9f/LICENSE#L52-L91"
     ],
     "card_url": "https://huggingface.co/datasets/channelcorp/KoMagpie-raw/blob/62198fb91661d81719d8524dec2c64911757f67b/README.md"
   },
@@ -66,9 +68,11 @@
     "file_prefix": "data/train-",
     "url": "https://huggingface.co/datasets/beomi/KoAlpaca-v1.1a/tree/03d3122c530b1e47195c08a3d851eeadddad9689",
     "use": "posttrain, Korean QA",
-    "license_audit": "No license statement in the frozen dataset card. Publisher documents Naver Knowledge iN seeds and ChatGPT-written answers for v1.1. Repo code licensing and data permissions are distinct.",
+    "license_audit": "The frozen dataset card has no separate license statement. In response to a commercial-use question, the maintainer said that the data they created may be used. The project README identifies Naver Knowledge iN seeds and ChatGPT-generated answers for v1.1.",
+    "rights_reviewed_on": "2026-11-28",
     "rights_sources": [
-      "https://github.com/Beomi/KoAlpaca/blob/main/README.md"
+      "https://github.com/Beomi/KoAlpaca/blob/main/README.md",
+      "https://github.com/Beomi/KoAlpaca/issues/97#issuecomment-1690862501"
     ],
     "card_url": "https://huggingface.co/datasets/beomi/KoAlpaca-v1.1a/blob/03d3122c530b1e47195c08a3d851eeadddad9689/README.md"
   },

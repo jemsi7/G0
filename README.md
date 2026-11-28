@@ -10,7 +10,7 @@
 
 </div>
 
-> [Hugging Face 모델 카드](https://huggingface.co/jemsi7/G0) · [이 버전의 가중치와 토크나이저](https://huggingface.co/jemsi7/G0/tree/6c2159e60914d845f752316cbfc0ff9a88cd4bd0). 모델 카드는 공개되어 있습니다. 다운로드는 수동 승인 방식이며, 학습 자료의 재배포 권리를 확인할 때까지 신규 승인을 보류합니다.
+> **G0의 최종 가중치와 토크나이저를 Hugging Face에 게시했습니다.** 모델 카드와 평가 결과는 누구나 볼 수 있습니다. 현재 가중치를 내려받을 수 있는 계정은 저장소 소유자뿐입니다. [모델 카드](https://huggingface.co/jemsi7/G0) · [체크포인트 파일 목록](https://huggingface.co/jemsi7/G0/tree/6c2159e60914d845f752316cbfc0ff9a88cd4bd0) · [국문 시스템 카드](docs/G0-System-Card-KO.pdf)
 
 G0는 10층 디코더 전용 Transformer로 다음 토큰을 예측합니다. 도구 선택기에서도 같은 가중치로 함수와 인자 후보를 평가합니다. NVIDIA T4 한 대에서 무작위 초기화, 사전학습, 대화·풀이 지도학습, 검증 가능한 보상 학습까지 수행했습니다. 두 가지 결과를 함께 봐야 합니다. 기존 도구 환경에서 목표만 주었을 때는 49/60을 완료했고, 새 정산 장부에서는 0/40을 완료했습니다. 아래 예제와 학습 기록은 이 차이가 어디서 생겼는지 살펴보는 출발점입니다.
 
@@ -142,4 +142,8 @@ python -m examples.smoke_pretrain
 
 프로젝트가 작성한 실행·학습·평가 코드는 [Apache-2.0](LICENSE)으로 공개합니다. 가중치와 제3자 자료에는 각자의 이용 조건이 적용됩니다. [서체 고지](docs/notices)
 
-KoMagpie의 질문은 EXAONE, 답은 Qwen이 생성했습니다. 원 게시자가 연결한 약관은 출력을 사용한 다른 모델 개발·개선을 제한합니다. 이 경로의 별도 허가 기록이 없어 G0 가중치의 공개·상업적 재배포 권리는 아직 확인되지 않았습니다. KLUE는 CC BY-SA 4.0입니다. 한국어 교육 선별 자료와 KoAlpaca의 고정 카드에는 별도 데이터 라이선스 설명이 없습니다. 이 저장소에는 집계 결과와 측정 코드를 제공합니다. [KoMagpie 원문](https://huggingface.co/datasets/channelcorp/KoMagpie-raw) · [Qwen §5(b)](https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/LICENSE) · [EXAONE §3.1](https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct/blob/main/LICENSE)
+**체크포인트 공유 검토 (2026-11-28).** G0의 한국어 대화 지도학습용으로 KoMagpie-raw 파일 3개에서 예시 165,000개를 준비했습니다. 데이터 제작자에 따르면 질문은 EXAONE 3.0-7.8B-Instruct가, 답변은 Qwen2-72B-Instruct가 생성했습니다. [학습 파일 기록](docs/receipts/source-coverage.json) · [사용한 버전의 KoMagpie 카드](https://huggingface.co/datasets/channelcorp/KoMagpie-raw/blob/62198fb91661d81719d8524dec2c64911757f67b/README.md)
+
+EXAONE 3.0 약관 제4.2조는 연구 목적으로 출력물을 배포할 수 있도록 합니다. 같은 약관 제3.1조는 그 출력으로 다른 모델을 개발하거나 개선하는 용도를 제한합니다. Qwen2-72B 약관 제5조 (b)도 출력으로 Qwen과 그 파생 모델 이외의 대형 언어 모델을 개선하는 용도를 제한합니다. G0의 학습과 그 가중치 배포를 포괄하는 별도 허가를 확인할 수 없어, 비상업 연구용을 포함한 제3자 다운로드 승인을 보류합니다. [EXAONE 3.0 약관](https://github.com/LG-AI-EXAONE/EXAONE-3.0/blob/144dba848dd3f044065fa57c5d7b3fc1c25abe9f/LICENSE#L52-L91) · [Qwen2-72B 약관](https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/c867f763ef53f2ea9d9b31ee8501273dedd391eb/LICENSE)
+
+KoAlpaca 제작자는 상업 이용에 관한 문의에 자체 제작 데이터는 사용할 수 있다고 답했습니다. KLUE는 CC BY-SA 4.0을 명시하며, 한국어 교육 자료를 선별한 데이터셋의 해당 버전에는 별도 라이선스 표기가 없습니다. 이 저장소에서 집계 결과와 평가 코드를 확인할 수 있습니다. [KoAlpaca 제작자 답변](https://github.com/Beomi/KoAlpaca/issues/97#issuecomment-1690862501) · [데이터별 출처와 이용 조건](docs/data-sources.json)
