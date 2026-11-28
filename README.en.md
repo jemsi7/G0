@@ -10,7 +10,7 @@
 
 </div>
 
-> The checkpoint is awaiting upload to Hugging Face. The [English system card](docs/G0-System-Card-EN.pdf) reports measured performance and access conditions.
+> [Hugging Face model card](https://huggingface.co/jemsi7/G0) · [Weights and tokenizer for this revision](https://huggingface.co/jemsi7/G0/tree/6c2159e60914d845f752316cbfc0ff9a88cd4bd0). The model card is public. Downloads require manual approval. New requests are on hold while redistribution rights are reviewed.
 
 G0 uses a 10-layer decoder-only Transformer to predict the next token. Its tool-selection policy uses the same weights to score candidate functions and arguments. Its training run on an NVIDIA T4 started with random weights and progressed through pretraining, dialogue and reasoning supervision, and reinforcement learning with verifiable rewards. G0 completed 49/60 goal-only tasks in its native tool environment and 0/40 settlements in a new ledger environment. The examples and training records below describe the systems used for each measurement.
 
